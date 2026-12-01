@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Погода</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="weather-report">
+        <div class="search-box">
+            <span class="icon">📍</span>
+            <input type="text" placeholder="Напишите город">
+            <button>🔍</button>
+        </div>
+        <p class="error">Город не найден</p>
+        <div class="weather">
+            <div class="weather-image">☁️</div>
+            <h1 class="temp">22&#8451</h1>
+            <h2 class="city">Berlin</h2>
+            <div class="deatils">
+                <div class="col">
+                    <span class="icon">💧</span>
+                    <div>
+                        <p class="humidity">67%</p>
+                        <p>Влажность</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <span class="icon">💨</span>
+                    <div>
+                        <p class="wind">10 км/ч</p>
+                        <p>Скорость ветра</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
