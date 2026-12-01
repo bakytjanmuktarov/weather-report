@@ -1,4 +1,3 @@
-// Находим элементы на странице
 const card = document.querySelector('.weather-report');
 const input = document.querySelector('input');
 const button = document.querySelector('button');
