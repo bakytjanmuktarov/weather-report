@@ -26,8 +26,12 @@ body {
     transition: height 0.4s ease;
 }
 
-.weather-report.active { height: 500px; }
-.weather-report.not-found { height: 175px; }
+.weather-report.active { 
+    height: 500px; 
+}
+.weather-report.not-found { 
+    height: 175px; 
+}
 
 
 .search-box {
@@ -43,7 +47,9 @@ body {
     color: #1E1E1E;
 }
 
-.search-box .icon { font-size: 24px; }
+.search-box .icon { 
+    font-size: 24px; 
+}
 
 .search-box button {
     width: 48px;
@@ -60,8 +66,6 @@ body {
     background-color: #1E1E1E;
     color: white;
 }
-
-/* Ошибка */
 .error {
     margin-top: 24px;
     text-align: center;
@@ -70,9 +74,10 @@ body {
     transition: opacity 0.3s;
 }
 
-.not-found .error { opacity: 1; }
+.not-found .error { 
+    opacity: 1; 
+}
 
-/* Погода */
 .weather {
     margin-top: -20px;
     text-align: center;
@@ -85,9 +90,17 @@ body {
     opacity: 1;
 }
 
-.weather-image { font-size: 100px; }
-.temp { margin-top: 10px; font-size: 64px; }
-.city { font-size: 32px; font-weight: 500; }
+.weather-image { 
+    font-size: 100px; 
+}
+.temp {
+    margin-top: 10px; 
+    font-size: 64px; 
+}
+.city { 
+    font-size: 32px; 
+    font-weight: 500; 
+}
 
 .deatils {
     display: flex;
@@ -105,9 +118,15 @@ body {
     transition: background-color 0.2s;
 }
 
-.col:hover { background-color: #e3f2fd; }
-.col .icon { font-size: 34px; }
-.col p:first-child { font-size: 20px; font-weight: 600; }
+.col:hover { 
+    background-color: #e3f2fd; 
+}
+.col .icon { 
+    font-size: 34px; 
+}
+.col p:first-child { 
+    font-size: 20px; font-weight: 600; 
+}
 
 @media (max-width: 480px) {
     body {
@@ -121,12 +140,22 @@ body {
         border-radius: 16px;
     }
 
-    .weather-report.active { height: 440px; }
-    .weather-report.not-found { height: 150px; }
+    .weather-report.active { 
+        height: 440px; 
+    }
+    .weather-report.not-found {
+        height: 150px; 
+    }
 
-    .search-box { gap: 12px; }
-    .search-box input { font-size: 18px; }
-    .search-box .icon { font-size: 20px; }
+    .search-box { 
+        gap: 12px; 
+    }
+    .search-box input { 
+        font-size: 18px; 
+    }
+    .search-box .icon { 
+        font-size: 20px; 
+    }
 
     .search-box button {
         width: 44px;
@@ -134,14 +163,26 @@ body {
         font-size: 16px;
     }
 
-    .error { margin-top: 20px; }
+    .error { 
+        margin-top: 20px; 
+    }
 
-    .weather { margin-top: -20px; }
-    .active .weather { margin-top: 24px; }
+    .weather { 
+        margin-top: -20px; 
+    }
+    .active .weather { 
+        margin-top: 24px; 
+    }
 
-    .weather-image { font-size: 80px; }
-    .temp { font-size: 52px; }
-    .city { font-size: 26px; }
+    .weather-image { 
+        font-size: 80px; 
+    }
+    .temp { 
+        font-size: 52px;
+    }
+    .city { 
+        font-size: 26px; 
+    }
 
     .deatils {
         gap: 8px;
@@ -154,7 +195,13 @@ body {
         padding: 8px 4px;
     }
 
-    .col .icon { font-size: 26px; }
-    .col p:first-child { font-size: 18px; }
-    .col p:last-child { font-size: 13px; }
+    .col .icon { 
+        font-size: 26px; 
+    }
+    .col p:first-child { 
+        font-size: 18px; 
+    }
+    .col p:last-child { 
+        font-size: 13px; 
+    }
 }
