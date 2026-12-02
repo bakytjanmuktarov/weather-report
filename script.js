@@ -16,6 +16,7 @@ async function search() {
 
     try {
         const response = await fetch('https://wttr.in/' + name + '?format=j1');
+        if (!response.ok) throw new Error();
         const data = await response.json();
         const now = data.current_condition[0];
         temp.textContent = now.temp_C + '°C';
