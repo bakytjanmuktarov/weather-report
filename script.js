@@ -7,42 +7,50 @@ const city = document.querySelector('.city');
 const humidity = document.querySelector('.humidity');
 const wind = document.querySelector('.wind');
 
+// Ищем город по названию
+async function findCity(name) {
+    const url = `https://geocoding-api.open-meteo.com/v1/search?count=1&language=ru&name=${encodeURIComponent(name)}`;
+    const data = await (await fetch(url)).json();
+    if (!data.results) throw new Error('Город не найден');
+    return data.results[0];
+}
+
+// Берём погоду по координатам
+async function getWeather(place) {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code`;
+    const data = await (await fetch(url)).json();
+    return data.current;
+}
+
+function getIcon(code) {
+    if (code <= 1) return '☀️';
+    if (code <= 48) return '☁️';
+    if (code >= 95) return '⛈️';
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86) return '❄️';
+    return '🌧️';
+}
+
 async function search() {
-    const name = input.value;
-    if (name === '') {
-        card.classList.remove('active', 'not-found');
-        return;
-    }
+    const name = input.value.trim();
+    card.classList.remove('active', 'not-found');
+    if (name === '') return;
 
     try {
-        const response = await fetch('https://wttr.in/' + name + '?format=j1');
-        if (!response.ok) throw new Error();
-        const data = await response.json();
-        const now = data.current_condition[0];
-        temp.textContent = now.temp_C + '°C';
-        city.textContent = name;
-        humidity.textContent = now.humidity + '%';
-        wind.textContent = now.windspeedKmph + ' км/ч';
-        const text = now.weatherDesc[0].value.toLowerCase();
-        if (text.includes('sun') || text.includes('clear')) {
-            icon.textContent = '☀️';
-        } else if (text.includes('rain')) {
-            icon.textContent = '🌧️';
-        } else if (text.includes('snow')) {
-            icon.textContent = '❄️';
-        } else {
-            icon.textContent = '☁️';
-        }
-        card.classList.remove('not-found');
+        const place = await findCity(name);
+        const now = await getWeather(place);
+
+        city.textContent = place.name;
+        temp.textContent = Math.round(now.temperature_2m) + '°C';
+        humidity.textContent = now.relative_humidity_2m + '%';
+        wind.textContent = Math.round(now.wind_speed_10m) + ' км/ч';
+        icon.textContent = getIcon(now.weather_code);
         card.classList.add('active');
     } catch (error) {
-        card.classList.remove('active');
         card.classList.add('not-found');
     }
 }
+
 button.addEventListener('click', search);
-input.addEventListener('keydown', function (event) {
-    if (event.key === 'Enter') {
-        search();
-    }
+input.addEventListener('keydown', event => {
+    if (event.key === 'Enter') search();
 });
