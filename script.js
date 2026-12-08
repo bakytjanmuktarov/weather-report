@@ -11,7 +11,7 @@ const wind = document.querySelector('.wind');
 async function findCity(name) {
     const url = `https://geocoding-api.open-meteo.com/v1/search?count=1&language=ru&name=${encodeURIComponent(name)}`;
     const data = await (await fetch(url)).json();
-    if (!data.results) throw new Error('Город не найден');
+    if (!data.results) throw new Error('Город не найден!');
     return data.results[0];
 }
 
