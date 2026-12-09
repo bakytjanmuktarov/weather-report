@@ -7,7 +7,6 @@ const city = document.querySelector('.city');
 const humidity = document.querySelector('.humidity');
 const wind = document.querySelector('.wind');
 
-// Ищем город по названию
 async function findCity(name) {
     const url = `https://geocoding-api.open-meteo.com/v1/search?count=1&language=ru&name=${encodeURIComponent(name)}`;
     const data = await (await fetch(url)).json();
@@ -15,7 +14,6 @@ async function findCity(name) {
     return data.results[0];
 }
 
-// Берём погоду по координатам
 async function getWeather(place) {
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code`;
     const data = await (await fetch(url)).json();
